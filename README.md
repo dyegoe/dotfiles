@@ -1,6 +1,6 @@
 # Dotfiles
 
-## Fedora 43
+## Fedora 45
 
 ### Installation
 
