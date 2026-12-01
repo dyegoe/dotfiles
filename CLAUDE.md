@@ -58,3 +58,7 @@ install_commands+=(install_foo)
 - Every mutating command goes through `run` (or `run_write` for redirects) so `--dry-run` stays trustworthy — don't call `ln`, `mv`, `rm`, `mkdir`, `curl -o`, `tar`, `git clone`, `sudo`, `dnf`, `brew`, or `dconf` directly in `setup/*.sh`. Read-only probes (`command -v`, `--version`, GitHub API reads) are called directly.
 - `setup.sh` runs with `set -euo pipefail`; individual `setup/*.sh` functions rely on early `return` (not `exit`) for OS short-circuits, since they're sourced into the same shell. Because of `-u`, don't reference `$1`/`$2`/`$3` (etc.) in a function without a default (`${3:-}`) unless the function's contract guarantees they're set. Because of `local x=$(cmd)`, keep declaration and assignment on one line (`local x=$(cmd)`, not `local x; x=$(cmd)`) when `cmd` failing should be non-fatal — splitting them turns a masked failure into a hard abort under `-e`.
 - Idempotency matters: `full` and `install`/`setup` are meant to be safe to rerun on an already-provisioned machine (version checks before installing, symlink checks before linking, `git pull` on already-cloned plugin repos).
+
+## Git workflow
+
+- Committing and pushing straight to `main` is allowed. No feature branch or pull request is needed unless the user asks for one. This still only applies once the user has asked for a commit or push.
