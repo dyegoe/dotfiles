@@ -29,7 +29,11 @@ name = "catppuccin"
 # Replaces the tmux catppuccin status-right (session + uptime).
 tab_bar_right = [
   { type = "zoom" },
-  { type = "hostname" },
+  # Session name: herdr has no built-in segment for it. Prefer $HERDR_SESSION,
+  # else derive it from the per-session socket path (sessions/<name>/herdr.sock;
+  # the unnamed session's socket sits directly in ~/.config/herdr).
+  # The name never changes for a running server, so poll rarely.
+  { type = "command", command = 'n=${HERDR_SESSION:-}; if [ -z "$n" ]; then case "${HERDR_SOCKET_PATH:-}" in */sessions/*/herdr.sock) n=${HERDR_SOCKET_PATH%/herdr.sock}; n=${n##*/} ;; *) n=default ;; esac; fi; printf "%s\n" "$n"', interval_seconds = 3600, timeout_seconds = 2 },
   { type = "datetime", format = "%H:%M" },
 ]
 status_indicators = "symbols"
